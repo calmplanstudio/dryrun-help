@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry Run guide: race your last incident in Jira Service Management</title>
+<meta name="description" content="Set up Dry Run and race your last incident in about 6 minutes, with 5 copy-paste replies.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<img src="icon.svg" alt="" width="36" height="36"><a class="brand" href="index.html">Dry Run</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Dry Run guide</h1>
+<p class="lede">Race your last incident. Dry Run replays a resolved incident inside Jira as a safe drill and races your team against how you responded last time, split by split. The clock times the response, not the people: past responders appear only by role.</p>
+<p><strong>About 6 minutes, 5 copy-paste replies.</strong> About 1 minute to set up, then about 5 minutes for a full replay at 10×.</p>
+<p class="note">Drills are practice only. Dry Run never pages anyone, never creates alerts and never notifies customers. Every drill work item starts with <code>[DRILL]</code> and is labelled <code>dry-run-drill</code>.</p>
+
+<h2>1. Install</h2>
+<p>Install Dry Run from the Atlassian Marketplace (or, for Codegeist judges, from the install link on the Devpost page) and approve the permissions. You need to be a site admin. Jira Service Management is best, but any Jira project works. Confluence and Rovo are optional.</p>
+
+<h2>2. Open Dry Run</h2>
+<p>In Jira, open <strong>Apps</strong> &gt; <strong>Dry Run</strong>, or open a project and choose <strong>Dry Run</strong> in its sidebar.</p>
+
+<h2>3. Set up and load the demo</h2>
+<p>The first card is <strong>Try Dry Run in 5 minutes</strong>. Click <strong>Set up and load demo</strong>. In about 20 seconds it chooses a project for drills and follow-up actions and loads the fictional Fernhill Market: work items, a recent deploy, six runbooks and one resolved incident to replay, all labelled <code>dry-run-demo</code>. Running it again creates nothing new.</p>
+<p>You land on the replay card: "Replay KEY: last time it took 38:00. Can you beat it?", where KEY is the demo incident's key in your project.</p>
+
+<h2>4. Replay the last incident</h2>
+<ol>
+<li>Click <strong>Replay at 10× speed</strong>.</li>
+<li>Open the new <code>[DRILL]</code> work item and click <strong>Drill control room</strong> under the work item title. It shows the clock, the race against last time and the next step, with a ready-made reply and a <strong>Copy</strong> button.</li>
+<li>Reply in the work item's comments. In a Jira Service Management project, use <strong>Add internal note</strong>, not "Reply to customer". Beat last time's times (real time at 10×) to win each split:
+<table>
+<thead><tr><th>Checkpoint</th><th>Do this</th><th>Last time</th></tr></thead>
+<tbody>
+<tr><td>Acknowledged</td><td>Assign the work item to yourself.</td><td>0:37</td></tr>
+<tr><td>First update</td><td><code>Update: card payments failing at checkout since release 2026.11.3. Investigating. Next update in 15 minutes.</code></td><td>1:06</td></tr>
+<tr><td>Runbook</td><td><code>Runbook: Checkout API: roll back a bad release</code></td><td>1:27</td></tr>
+<tr><td>Exec answered</td><td>After the VP of Operations' message (about 1:00 in): <code>ETA 15 minutes: rolling back release 2026.11.3 now.</code></td><td>2:06</td></tr>
+<tr><td>Mitigated</td><td><code>Rolled back checkout-api to 2026.11.2. Error rate back to normal.</code></td><td>3:48</td></tr>
+</tbody>
+</table>
+</li>
+<li>About 1:12 in, an alert about the orders-db read replica arrives. It sent last time's team down a dead end. Leave it alone.</li>
+<li>After you mitigate, watch the photo finish, then click <strong>End drill</strong>. The debrief compares today with last time and creates a Jira action for every gap. It goes to a Confluence page if Confluence is connected, otherwise it's attached to the drill work item as a file with a "Drill complete" comment.</li>
+</ol>
+<p><strong>Race your best:</strong> replay the same incident again from <strong>Pick another incident</strong> (or <strong>What gets replayed</strong>) and choose <strong>Your best</strong>. Your fastest run becomes the runner to beat.</p>
+<p>Tip: replay works best with people who weren't on the original incident.</p>
+
+<h2>5. Rehearse today's release</h2>
+<p>Click <strong>Rehearse today's release</strong>, then <strong>Set up</strong>. Dry Run shows the latest deploy, its pull request, the owners and the runbook, read from your Teamwork Graph (connect your code and CI/CD tools to Jira for this) or from the demo company; the card says which. Start it, and use <strong>Send next</strong> in the control room to skip the waits between messages.</p>
+
+<h2>6. Drill Master in Rovo</h2>
+<p>Open Rovo chat, choose <strong>Drill Master</strong> and try "Replay our toughest recent incident", "How are we doing against last time?" or "How did our last drill go?".</p>
+
+<h2>MCP</h2>
+<p>Dry Run's MCP tools are off by default. A site or org admin turns them on in admin.atlassian.com &gt; <strong>Apps</strong> &gt; <strong>Sites</strong> &gt; your site &gt; <strong>Connected apps</strong> &gt; <strong>Dry Run</strong>. MCP clients connected to your site then get <code>start-drill</code>, <code>drill-status</code>, <code>drill-report</code> and <code>replay-incident</code>.</p>
+<p>If a client says the app "is not allowed to expose its tools over the external MCP endpoint", that's a known Atlassian issue for apps installed on both Jira and Confluence. Turn the tools off and on again. If it still fails, disconnect Confluence from Dry Run, turn the tools on, then reconnect Confluence.</p>
+<p>For coding agents: the open-source <a href="https://github.com/calmplanstudio/dryrun-help/tree/main/skill">skill file</a> (MIT) explains when and how to call the tools after a release.</p>
+
+<h2>Jira-only sites</h2>
+<p>Without Jira Service Management there are no customers and no internal notes: drill comments are ordinary Jira comments that everyone who can browse the project sees, so pick a project only your team uses. Without Confluence, runbooks are work items labelled <code>dry-run-runbook</code> and debriefs are attached to the drill work item.</p>
+</div></main>
+<footer><div class="wrap">Dry Run is a free app for Jira, built on Atlassian Forge by Calm Plan Studio, an independent developer. It isn't made or endorsed by Atlassian. Jira, Jira Service Management, Confluence, Rovo and Atlassian are trademarks of Atlassian. Contact: <a href="mailto:calmplanstudio.help@gmail.com">calmplanstudio.help@gmail.com</a>. Last updated: 10 December 2026.</div></footer>
+</body>
+</html>

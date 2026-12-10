@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry Run security</title>
+<meta name="description" content="How Dry Run is built to keep your data safe, and how to report a security issue.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<img src="icon.svg" alt="" width="36" height="36"><a class="brand" href="index.html">Dry Run</a>
+<nav aria-label="Main"><a href="index.html">Guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="security.html" aria-current="page">Security</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Security</h1>
+<p class="lede">Dry Run is built on Atlassian Forge and runs entirely inside Atlassian's cloud.</p>
+<h2>How the app is built</h2>
+<ul>
+<li><strong>No egress:</strong> the app has no permission to contact servers outside Atlassian.</li>
+<li><strong>Least privilege:</strong> it asks only for the Jira and Teamwork Graph scopes it uses, and acts with the permissions of the person using it for anything they start.</li>
+<li><strong>No credentials:</strong> it never asks for passwords, API tokens or other secrets.</li>
+<li><strong>Safe drills:</strong> drills never page, alert or notify customers; all drill messages are internal comments.</li>
+<li><strong>Dependencies:</strong> third-party packages are scanned automatically for known vulnerabilities and kept up to date.</li>
+</ul>
+<h2>Reporting a security issue</h2>
+<p>Email <a href="mailto:calmplanstudio.help@gmail.com">calmplanstudio.help@gmail.com</a> with "Security" in the subject. We'll acknowledge within 5 working days and fix confirmed issues within the timeframes of Atlassian's Marketplace Security Bug Fix Policy.</p>
+<h2>Incidents</h2>
+<p>If we learn of a security incident or critical vulnerability affecting Dry Run, we'll notify Atlassian and affected customers promptly.</p>
+</div></main>
+<footer><div class="wrap">Dry Run is a free app for Jira, built on Atlassian Forge by Calm Plan Studio, an independent developer. It isn't made or endorsed by Atlassian. Jira, Jira Service Management, Rovo and Atlassian are trademarks of Atlassian. Contact: <a href="mailto:calmplanstudio.help@gmail.com">calmplanstudio.help@gmail.com</a>. Last updated: 10 December 2026.</div></footer>
+</body>
+</html>
